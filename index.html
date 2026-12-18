@@ -376,7 +376,7 @@
         <label class="row"><input type="checkbox" id="heightDim"> Height</label>
         <div class="indent" id="hlabelRow">
           <label class="f inline"><span>Label</span>
-            <select id="hlabel"><option value="m">Metres</option><option value="storeys">Storeys</option><option value="both">Both</option></select></label>
+            <select id="hlabel"><option value="m">Metres (to top floor)</option><option value="storeys">Storeys (to roof)</option><option value="both">Both</option></select></label>
         </div>
         <label class="row"><input type="checkbox" id="isoDims"> Length and depth</label>
         <label class="row"><input type="checkbox" id="storeyDim"> Storey count</label>
@@ -1078,21 +1078,25 @@
     const tk = 0.75;
     const tick = q => c.line([q[0] - tk, q[1] + tk], [q[0] + tk, q[1] - tk], INK, 0.3);
     const ext = '#8C969F';
-    if (p.heightDim) {
-      // height, to the left of the long face
-      const a = P(0, D, H), b = P(0, D, 0), xd = b[0] - 6;
+    // Height in metres follows the NBC: measured from grade to the floor of the top storey.
+    // Height in storeys counts whole storeys, so it runs to the roof.
+    const Htop = (p.storeys - 1) * fh;
+    const showMetres = p.heightDim && p.hlabel !== 'storeys';
+    const showStoreys = p.storeyDim || (p.heightDim && p.hlabel !== 'm');
+    let metresLabelW = 0;
+    if (showMetres) {
+      const a = P(0, D, Htop), b = P(0, D, 0), xd = b[0] - 6;
       c.line([a[0] - 1, a[1]], [xd - 1.2, a[1]], ext, 0.12);
       c.line([b[0] - 1, b[1]], [xd - 1.2, b[1]], ext, 0.12);
-      c.line([xd, a[1]], [xd, b[1]], INK, 0.18);
-      tick([xd, a[1]]); tick([xd, b[1]]);
-      const mid = (a[1] + b[1]) / 2;
-      const storeysTxt = `${p.storeys} storey${p.storeys === 1 ? '' : 's'}`;
-      if (p.hlabel === 'both') {
-        c.text(xd - 1.8, mid - 0.4, 2.6, fmtM(H), { anchor: 'end', weight: 600 });
-        c.text(xd - 1.8, mid + 2.6, 2.1, storeysTxt, { anchor: 'end', fill: '#5B6772' });
-      } else {
-        c.text(xd - 1.8, mid + 0.9, 2.6, p.hlabel === 'storeys' ? storeysTxt : fmtM(H), { anchor: 'end', weight: 600 });
+      if (Htop > 0.01) {
+        c.line([xd, a[1]], [xd, b[1]], INK, 0.18);
+        tick([xd, a[1]]); tick([xd, b[1]]);
       }
+      const mid = (a[1] + b[1]) / 2;
+      const txt = fmtM(Htop);
+      c.text(xd - 1.8, mid + 0.9, 2.6, txt, { anchor: 'end', weight: 600 });
+      c.text(xd - 1.8, mid + 3.6, 1.8, 'to top storey floor', { anchor: 'end', fill: '#5B6772' });
+      metresLabelW = Math.max(textW(txt, 2.6), textW('to top storey floor', 1.8));
     }
     if (p.isoDims) {
       // length, along the long face
@@ -1112,18 +1116,13 @@
       c.text(dm[0], dm[1] + 0.8, 2.4, fmtM(D), { anchor: 'middle', rot: -30 });
     }
 
-    // Storeys dimension: its own line with a tick at every floor, labelled with the storey count.
-    // Independent of the other dimensions; stacks outside the height dimension when both are on.
-    if (p.storeyDim) {
+    // Storeys dimension: its own line with a tick at every floor, labelled with the storey count,
+    // running to the roof. Stacks outside the metres dimension when both are on.
+    if (showStoreys) {
       const a = P(0, D, H), b = P(0, D, 0);
       let xd = b[0] - 6;
-      if (p.heightDim) {
-        const storeysTxt0 = `${p.storeys} storey${p.storeys === 1 ? '' : 's'}`;
-        const labs = p.hlabel === 'both' ? [[fmtM(H), 2.6], [storeysTxt0, 2.1]] : [[p.hlabel === 'storeys' ? storeysTxt0 : fmtM(H), 2.6]];
-        const lw = Math.max(...labs.map(([t, sz]) => textW(t, sz)));
-        xd = xd - 1.8 - lw - 4.5;
-      }
-      const ext = '#8C969F', tk = 0.75;
+      if (showMetres) xd = xd - 1.8 - metresLabelW - 4.5;
+      const tk = 0.75;
       c.line([a[0] - 1, a[1]], [xd - 1.2, a[1]], ext, 0.12);
       c.line([b[0] - 1, b[1]], [xd - 1.2, b[1]], ext, 0.12);
       c.line([xd, a[1]], [xd, b[1]], INK, 0.18);
@@ -1386,7 +1385,7 @@
   function autoNotes(p) {
     const H = p.storeys * p.fh;
     const out = [];
-    out.push(`${p.storeys} storey${p.storeys === 1 ? '' : 's'}, ${fmtN(H)} m to roof`);
+    out.push(`${p.storeys} storey${p.storeys === 1 ? '' : 's'}, ${fmtN(H - p.fh)} m to top storey floor`);
     out.push(`${p.units} units per storey${p.occ ? `, ${p.occ} occupants per storey` : ''}`);
     out.push(`${fmtN(p.L)} × ${fmtN(p.D)} m, ${Math.round(p.L * p.D).toLocaleString('en-CA')} m² per storey`);
     return out;
