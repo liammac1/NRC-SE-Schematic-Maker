@@ -1728,6 +1728,16 @@
     if (el.type === 'color') el.addEventListener('input', render);
   });
 
+  // When the comparison is switched on, any building still on a standard archetype with
+  // blank notes gets that archetype's notes, so neither building comes up without them
+  function fillStandardNotes() {
+    if (!$('bOn').checked) return;
+    const p = readParams();
+    if (presetSel.value !== 'custom' && !val('notes').trim()) setVal('notes', autoNotes(p).join('\n'));
+    if (bPresetSel.value !== 'custom' && !val('bNotes').trim()) setVal('bNotes', autoNotes(paramsB(p)).join('\n'));
+  }
+  $('bOn').addEventListener('change', () => { fillStandardNotes(); render(); });
+
   $('swapAB').addEventListener('click', () => {
     const a = {}, b = {};
     Object.keys(B_MAP).forEach(id => { a[id] = val(id); b[id] = val(B_MAP[id]); });
@@ -1749,6 +1759,7 @@
   });
 
   load();
+  fillStandardNotes();
   render();
 })();
 </script>
