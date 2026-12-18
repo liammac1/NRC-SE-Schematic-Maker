@@ -290,6 +290,7 @@
           <label class="f"><span>Storeys</span><input type="number" id="storeys" min="1" max="120" step="1"></label>
           <label class="f"><span>Units per storey</span><input type="number" id="units" min="2" max="40" step="1"></label>
           <label class="f"><span>Occupants per storey</span><input type="number" id="occ" min="0" max="400" step="1"></label>
+          <label class="f"><span>Height to top floor (m)</span><input type="number" id="ht" min="0" max="400" step="0.5" placeholder="Auto"></label>
         </div>
 
         <h3 class="sub">Exits</h3>
@@ -320,6 +321,7 @@
             <label class="f"><span>Storeys</span><input type="number" id="bStoreys" min="1" max="120" step="1"></label>
             <label class="f"><span>Units per storey</span><input type="number" id="bUnits" min="2" max="40" step="1"></label>
             <label class="f"><span>Occupants per storey</span><input type="number" id="bOcc" min="0" max="400" step="1"></label>
+            <label class="f"><span>Height to top floor (m)</span><input type="number" id="bHt" min="0" max="400" step="0.5" placeholder="Auto"></label>
             <label class="f"><span>Gap on paper (mm)</span><input type="number" id="bGap" min="0" max="60" step="1"></label>
           </div>
 
@@ -346,7 +348,7 @@
     <details>
       <summary>Layout rules <span class="sum-note">both buildings</span></summary>
       <div class="grid">
-        <label class="f"><span>Floor to floor (m)</span><input type="number" id="fh" min="2.4" max="6" step="0.1"></label>
+        <label class="f"><span>Floor to floor when height is Auto (m)</span><input type="number" id="fh" min="2.4" max="6" step="0.1"></label>
         <label class="f"><span>Corridor width (m)</span><input type="number" id="cw" min="0.9" max="4" step="0.1"></label>
       </div>
       <div class="list">
@@ -490,16 +492,16 @@
 
   /* ---------------- presets (TG-SE-RA archetypes, Table 7) ---------------- */
   const PRESETS = [
-    { id: 'ses4', name: '4 storeys, single exit stair', v: { len: 30, dep: 20, storeys: 4, units: 4, occ: 30, stairs: 1, flight: 1.5, cw: 1.5 } },
-    { id: 'two4', name: '4 storeys, two exit stairs', v: { len: 112.5, dep: 20, storeys: 4, units: 26, occ: 96, stairs: 2, flight: 1.1, cw: 1.5 } },
-    { id: 'ses6', name: '6 storeys, single exit stair', v: { len: 30, dep: 20, storeys: 6, units: 4, occ: 30, stairs: 1, flight: 1.5, cw: 1.5 } },
-    { id: 'two6', name: '6 storeys, two exit stairs', v: { len: 75, dep: 20, storeys: 6, units: 18, occ: 64, stairs: 2, flight: 1.1, cw: 1.5 } },
-    { id: 'ses3', name: '3 storeys, single exit stair', v: { len: 30, dep: 20, storeys: 3, units: 6, occ: 26, stairs: 1, flight: 1.5, cw: 1.5 } },
-    { id: 'two3', name: '3 storeys, two exit stairs', v: { len: 40, dep: 20, storeys: 3, units: 12, occ: 32, stairs: 2, flight: 1.1, cw: 1.5 } }
+    { id: 'ses4', name: '4 storeys, single exit stair', v: { len: 30, dep: 20, storeys: 4, ht: 12, units: 4, occ: 30, stairs: 1, flight: 1.5, cw: 1.5 } },
+    { id: 'two4', name: '4 storeys, two exit stairs', v: { len: 112.5, dep: 20, storeys: 4, ht: 12, units: 26, occ: 96, stairs: 2, flight: 1.1, cw: 1.5 } },
+    { id: 'ses6', name: '6 storeys, single exit stair', v: { len: 30, dep: 20, storeys: 6, ht: 18, units: 4, occ: 30, stairs: 1, flight: 1.5, cw: 1.5 } },
+    { id: 'two6', name: '6 storeys, two exit stairs', v: { len: 75, dep: 20, storeys: 6, ht: 18, units: 18, occ: 64, stairs: 2, flight: 1.1, cw: 1.5 } },
+    { id: 'ses3', name: '3 storeys, single exit stair', v: { len: 30, dep: 20, storeys: 3, ht: 9, units: 6, occ: 26, stairs: 1, flight: 1.5, cw: 1.5 } },
+    { id: 'two3', name: '3 storeys, two exit stairs', v: { len: 40, dep: 20, storeys: 3, ht: 9, units: 12, occ: 32, stairs: 2, flight: 1.1, cw: 1.5 } }
   ];
 
   const DEFAULTS = {
-    preset: 'ses4', len: 30, dep: 20, storeys: 4, fh: 3, units: 4, occ: 30, stairs: '1', flight: 1.5, cw: 1.5,
+    preset: 'ses4', len: 30, dep: 20, storeys: 4, ht: 12, fh: 3, units: 4, occ: 30, stairs: '1', flight: 1.5, cw: 1.5,
     elev: false, vest: false,
     isoStyle: 'solid', hlabel: 'm', balc: true, overrun: true, context: true, isoDims: true, heightDim: true, storeyDim: false,
     planLabels: true, planDoors: true, planTravel: true, planDims: true, planBar: true, unitLt25: false, deadEnd: true,
@@ -507,11 +509,11 @@
     maxL: 112.5, maxD: 20, maxS: 6, dpi: '300',
     title: '', notes: '', caption: true, showTitle: true, scaleNote: true, whiteBg: true,
     accent: DEFAULT_COLOURS.accent, balcColor: DEFAULT_COLOURS.balcColor, circColor: DEFAULT_COLOURS.circColor, pathColor: DEFAULT_COLOURS.pathColor, egress: true, pathStyle: 'solid',
-    bOn: false, bPreset: 'two4', bLen: 112.5, bDep: 20, bStoreys: 4, bUnits: 26, bOcc: 96, bStairs: '2', bFlight: 1.1, bGap: 10, hallL: '', hallR: '', bHallL: '', bHallR: '', bTitle: '', bNotes: '', bTitleOn: true
+    bOn: false, bPreset: 'two4', bLen: 112.5, bDep: 20, bStoreys: 4, bHt: 12, bUnits: 26, bOcc: 96, bStairs: '2', bFlight: 1.1, bGap: 10, hallL: '', hallR: '', bHallL: '', bHallR: '', bTitle: '', bNotes: '', bTitleOn: true
   };
-  const B_FIELDS = ['bLen', 'bDep', 'bStoreys', 'bUnits', 'bOcc', 'bStairs', 'bFlight', 'bHallL', 'bHallR'];
-  const B_MAP = { len: 'bLen', dep: 'bDep', storeys: 'bStoreys', units: 'bUnits', occ: 'bOcc', stairs: 'bStairs', flight: 'bFlight', hallL: 'bHallL', hallR: 'bHallR' };
-  const BUILDING_FIELDS = ['len', 'dep', 'storeys', 'fh', 'units', 'occ', 'stairs', 'flight', 'cw', 'elev', 'vest', 'hallL', 'hallR'];
+  const B_FIELDS = ['bLen', 'bDep', 'bStoreys', 'bHt', 'bUnits', 'bOcc', 'bStairs', 'bFlight', 'bHallL', 'bHallR'];
+  const B_MAP = { len: 'bLen', dep: 'bDep', storeys: 'bStoreys', ht: 'bHt', units: 'bUnits', occ: 'bOcc', stairs: 'bStairs', flight: 'bFlight', hallL: 'bHallL', hallR: 'bHallR' };
+  const BUILDING_FIELDS = ['len', 'dep', 'storeys', 'ht', 'fh', 'units', 'occ', 'stairs', 'flight', 'cw', 'elev', 'vest', 'hallL', 'hallR'];
   const STORE_KEY = 'ses-schematic-builder-v2';
 
   /* ---------------- small helpers ---------------- */
@@ -585,12 +587,22 @@
   function optNum(id) { const t = String($(id).value).trim(); const v = parseFloat(t); return t !== '' && isFinite(v) && v >= 0 ? v : NaN; }
   function num(id, def) { const v = parseFloat($(id).value); return isFinite(v) ? v : def; }
 
+  // Floor-to-floor height: from the building's height to its top storey floor when one is given,
+  // otherwise the shared default under Layout rules
+  function floorToFloor(htId, storeys) {
+    const base = clamp(num('fh', 3), 2.4, 6);
+    const h = optNum(htId);
+    if (!isFinite(h) || storeys < 2) return base;
+    return clamp(h / (storeys - 1), 1.5, 12);
+  }
+
   function readParams() {
     return {
       L: clamp(num('len', 30), 6, 250),
       D: clamp(num('dep', 20), 8, 60),
       storeys: Math.round(clamp(num('storeys', 4), 1, 120)),
-      fh: clamp(num('fh', 3), 2.4, 6),
+      fh: floorToFloor('ht', Math.round(clamp(num('storeys', 4), 1, 120))),
+      baseFh: clamp(num('fh', 3), 2.4, 6),
       units: Math.round(clamp(num('units', 4), 2, 40)),
       occ: Math.round(clamp(num('occ', 0), 0, 400)),
       stairs: parseInt(val('stairs'), 10) === 2 ? 2 : 1,
@@ -650,6 +662,7 @@
       L: clamp(num('bLen', 30), 6, 250),
       D: clamp(num('bDep', 20), 8, 60),
       storeys: Math.round(clamp(num('bStoreys', 4), 1, 120)),
+      fh: floorToFloor('bHt', Math.round(clamp(num('bStoreys', 4), 1, 120))),
       units: Math.round(clamp(num('bUnits', 4), 2, 40)),
       occ: Math.round(clamp(num('bOcc', 0), 0, 400)),
       stairs: parseInt(val('bStairs'), 10) === 2 ? 2 : 1,
@@ -1525,7 +1538,7 @@
     const lays = builds.map(layout);
     hallNote('hallNote', lays[0].hall, p);
     hallNote('bHallNote', p.bOn ? lays[1].hall : null, p.bOn ? builds[1] : null);
-    const maxP = Object.assign({}, p, { L: p.maxL, D: p.maxD, storeys: p.maxS });
+    const maxP = Object.assign({}, p, { L: p.maxL, D: p.maxD, storeys: p.maxS, fh: Math.max(...builds.map(q => q.fh), p.baseFh) });
 
     const isoMax = p.isoFrame === 'shared' ? isoScene(maxP, layout(maxP)) : null;
     const capOf = i => i === 0 ? { title: p.title, notes: p.notes } : { title: p.bTitle, notes: p.bNotes };
@@ -1691,6 +1704,7 @@
     if (src.egress === undefined) src.egress = true;
     // settings saved before elevators defaulted to off: switch them off once
     if (o && !o.elevDefaultV2) src.elev = false;
+    if (o && o.ht === undefined) { src.ht = ''; src.bHt = ''; }
     ALL_IDS.forEach(id => setVal(id, src[id]));
   }
 
