@@ -393,7 +393,7 @@
         <label class="row"><input type="checkbox" id="planTravel"> Travel distances</label>
         <div class="indent" id="lt25Row">
           <label class="row"><input type="checkbox" id="unitLt25"> Show in-unit runs as &lt;25 m</label>
-          <p class="hint">Single exit stair only. Suites over 25 m keep their real distance.</p>
+          <p class="hint">Applies to both buildings. Suites over 25 m keep their real distance.</p>
         </div>
         <label class="row"><input type="checkbox" id="planDims"> Dimensions</label>
         <label class="row"><input type="checkbox" id="planBar"> Scale bar</label>
@@ -1154,7 +1154,7 @@
   // In-unit travel label: "<25 m" for single exit stair buildings when asked, unless the measured
   // distance is longer, in which case the real value is shown so the drawing never understates it
   function unitTravelText(fd, q) {
-    if (q.unitLt25 && q.stairs === 1 && fd <= 25) return '<25\u202Fm';
+    if (q.unitLt25 && fd <= 25) return '<25\u202Fm';
     return fmtM(fd);
   }
 
