@@ -1701,6 +1701,8 @@
     if (!pr) return;
     Object.entries(pr.v).forEach(([id, v]) => setVal(id, v));
     setVal('hallL', ''); setVal('hallR', '');
+    // a standard archetype brings back its standard notes
+    setVal('notes', autoNotes(readParams()).join('\n'));
     render();
   });
 
@@ -1711,6 +1713,7 @@
     if (!pr) return;
     Object.entries(pr.v).forEach(([id, v]) => { if (B_MAP[id]) setVal(B_MAP[id], v); });
     setVal('bHallL', ''); setVal('bHallR', '');
+    setVal('bNotes', autoNotes(paramsB(readParams())).join('\n'));
     render();
   });
 
