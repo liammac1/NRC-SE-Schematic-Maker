@@ -273,82 +273,19 @@
       <p>Isometrics and floor plans at a fixed print scale.</p>
     </div>
 
-    <!-- Buildings: one tab per building, everything specific to that building lives inside it -->
+    <!-- Buildings: both tabs are generated from one template, so they always have the same fields -->
     <section class="card">
       <div class="tabs" role="tablist" aria-label="Buildings">
         <button type="button" role="tab" id="tabA" aria-selected="true" aria-controls="panelA">Building 1</button>
         <button type="button" role="tab" id="tabB" aria-selected="false" aria-controls="panelB">Building 2 <span class="pill" id="bPill">Off</span></button>
       </div>
-
-      <div id="panelA" role="tabpanel" aria-labelledby="tabA">
-        <label class="f wide top"><span>Start from</span><select id="preset"></select></label>
-
-        <h3 class="sub">Size</h3>
-        <div class="grid">
-          <label class="f"><span>Length (m)</span><input type="number" id="len" min="6" max="250" step="0.5"></label>
-          <label class="f"><span>Depth (m)</span><input type="number" id="dep" min="8" max="60" step="0.5"></label>
-          <label class="f"><span>Storeys</span><input type="number" id="storeys" min="1" max="120" step="1"></label>
-          <label class="f"><span>Units per storey</span><input type="number" id="units" min="2" max="40" step="1"></label>
-          <label class="f"><span>Occupants per storey</span><input type="number" id="occ" min="0" max="400" step="1"></label>
-          <label class="f"><span>Height to top floor (m)</span><input type="number" id="ht" min="0" max="400" step="0.5" placeholder="Auto"></label>
-        </div>
-
-        <h3 class="sub">Exits</h3>
-        <div class="grid">
-          <label class="f"><span>Exit stairs</span>
-            <select id="stairs"><option value="1">One</option><option value="2">Two</option></select></label>
-          <label class="f"><span>Stair width (m)</span><input type="number" id="flight" min="0.9" max="2" step="0.05"></label>
-          <label class="f"><span>Hallway left (m)</span><input type="number" id="hallL" min="0" max="120" step="0.5" placeholder="Auto"></label>
-          <label class="f"><span>Hallway right (m)</span><input type="number" id="hallR" min="0" max="120" step="0.5" placeholder="Auto"></label>
-        </div>
-        <p class="hint" id="hallNote"></p>
-
-        <h3 class="sub">Caption</h3>
-        <label class="f wide"><span>Title</span><input type="text" id="title" placeholder="Automatic"></label>
-        <label class="row"><input type="checkbox" id="showTitle"> Show title</label>
-        <label class="f wide"><span>Notes, one per line</span><textarea id="notes" rows="3" placeholder="Blank shows the building values"></textarea></label>
-      </div>
-
-      <div id="panelB" role="tabpanel" aria-labelledby="tabB" hidden>
-        <label class="row strong"><input type="checkbox" id="bOn"> Draw a second building to the right</label>
-        <div data-needs="bOn">
-          <label class="f wide top"><span>Start from</span><select id="bPreset"></select></label>
-
-          <h3 class="sub">Size</h3>
-          <div class="grid">
-            <label class="f"><span>Length (m)</span><input type="number" id="bLen" min="6" max="250" step="0.5"></label>
-            <label class="f"><span>Depth (m)</span><input type="number" id="bDep" min="8" max="60" step="0.5"></label>
-            <label class="f"><span>Storeys</span><input type="number" id="bStoreys" min="1" max="120" step="1"></label>
-            <label class="f"><span>Units per storey</span><input type="number" id="bUnits" min="2" max="40" step="1"></label>
-            <label class="f"><span>Occupants per storey</span><input type="number" id="bOcc" min="0" max="400" step="1"></label>
-            <label class="f"><span>Height to top floor (m)</span><input type="number" id="bHt" min="0" max="400" step="0.5" placeholder="Auto"></label>
-            <label class="f"><span>Gap on paper (mm)</span><input type="number" id="bGap" min="0" max="60" step="1"></label>
-          </div>
-
-          <h3 class="sub">Exits</h3>
-          <div class="grid">
-            <label class="f"><span>Exit stairs</span>
-              <select id="bStairs"><option value="1">One</option><option value="2">Two</option></select></label>
-            <label class="f"><span>Stair width (m)</span><input type="number" id="bFlight" min="0.9" max="2" step="0.05"></label>
-            <label class="f"><span>Hallway left (m)</span><input type="number" id="bHallL" min="0" max="120" step="0.5" placeholder="Auto"></label>
-            <label class="f"><span>Hallway right (m)</span><input type="number" id="bHallR" min="0" max="120" step="0.5" placeholder="Auto"></label>
-          </div>
-          <p class="hint" id="bHallNote"></p>
-
-          <h3 class="sub">Caption</h3>
-          <label class="f wide"><span>Title</span><input type="text" id="bTitle" placeholder="Automatic"></label>
-          <label class="row"><input type="checkbox" id="bTitleOn"> Show title</label>
-          <label class="f wide"><span>Notes, one per line</span><textarea id="bNotes" rows="3" placeholder="Blank shows no notes"></textarea></label>
-
-          <p class="hint"><button type="button" class="linkbtn" id="swapAB">Swap buildings 1 and 2</button></p>
-        </div>
-      </div>
+      <div id="panelA" role="tabpanel" aria-labelledby="tabA"></div>
+      <div id="panelB" role="tabpanel" aria-labelledby="tabB" hidden></div>
     </section>
 
     <details>
-      <summary>Layout rules <span class="sum-note">both buildings</span></summary>
+      <summary>General building items <span class="sum-note">both buildings</span></summary>
       <div class="grid">
-        <label class="f"><span>Floor to floor when height is Auto (m)</span><input type="number" id="fh" min="2.4" max="6" step="0.1"></label>
         <label class="f"><span>Corridor width (m)</span><input type="number" id="cw" min="0.9" max="4" step="0.1"></label>
       </div>
       <div class="list">
@@ -375,13 +312,9 @@
       </div>
       <h3 class="sub">Dimensions</h3>
       <div class="list">
-        <label class="row"><input type="checkbox" id="heightDim"> Height</label>
-        <div class="indent" id="hlabelRow">
-          <label class="f inline"><span>Label</span>
-            <select id="hlabel"><option value="m">Metres (to top floor)</option><option value="storeys">Storeys (to roof)</option><option value="both">Both</option></select></label>
-        </div>
+        <label class="row"><input type="checkbox" id="heightDim"> Height to top storey floor (m)</label>
+        <label class="row"><input type="checkbox" id="storeyDim"> Storey count (to roof)</label>
         <label class="row"><input type="checkbox" id="isoDims"> Length and depth</label>
-        <label class="row"><input type="checkbox" id="storeyDim"> Storey count</label>
       </div>
     </details>
 
@@ -426,7 +359,6 @@
       <label class="f wide top"><span>PNG resolution</span>
         <select id="dpi"><option value="200">200 dpi</option><option value="300">300 dpi</option><option value="600">600 dpi</option></select></label>
       <div class="list">
-        <label class="row"><input type="checkbox" id="caption"> Show notes</label>
         <label class="row"><input type="checkbox" id="scaleNote"> Show scale line</label>
         <label class="row"><input type="checkbox" id="whiteBg"> White background</label>
       </div>
@@ -500,21 +432,27 @@
     { id: 'two3', name: '3 storeys, two exit stairs', v: { len: 40, dep: 20, storeys: 3, ht: 9, units: 12, occ: 32, stairs: 2, flight: 1.1, cw: 1.5 } }
   ];
 
-  const DEFAULTS = {
-    preset: 'ses4', len: 30, dep: 20, storeys: 4, ht: 12, fh: 3, units: 4, occ: 30, stairs: '1', flight: 1.5, cw: 1.5,
-    elev: false, vest: false,
-    isoStyle: 'solid', hlabel: 'm', balc: true, overrun: true, context: true, isoDims: true, heightDim: true, storeyDim: false,
-    planLabels: true, planDoors: true, planTravel: true, planDims: true, planBar: true, unitLt25: false, deadEnd: true,
-    isoScale: 1000, planScale: 500, isoFrame: 'shared', planFrame: 'fit',
-    maxL: 112.5, maxD: 20, maxS: 6, dpi: '300',
-    title: '', notes: '', caption: true, showTitle: true, scaleNote: true, whiteBg: true,
-    accent: DEFAULT_COLOURS.accent, balcColor: DEFAULT_COLOURS.balcColor, circColor: DEFAULT_COLOURS.circColor, pathColor: DEFAULT_COLOURS.pathColor, egress: true, pathStyle: 'solid',
-    bOn: false, bPreset: 'two4', bLen: 112.5, bDep: 20, bStoreys: 4, bHt: 12, bUnits: 26, bOcc: 96, bStairs: '2', bFlight: 1.1, bGap: 10, hallL: '', hallR: '', bHallL: '', bHallR: '', bTitle: '', bNotes: '', bTitleOn: true
+  // Every building has exactly these fields, with ids "a-<key>" (building 1) and "b-<key>" (building 2)
+  const BKEYS = ['preset', 'len', 'dep', 'storeys', 'ht', 'units', 'occ', 'stairs', 'flight', 'hallL', 'hallR', 'titleMode', 'title', 'notesMode', 'notes'];
+  // Changing one of these moves the building off its template
+  const GEOM_KEYS = ['len', 'dep', 'storeys', 'ht', 'units', 'occ', 'stairs', 'flight', 'hallL', 'hallR'];
+  const presetValues = id => {
+    const pr = PRESETS.find(x => x.id === id);
+    return Object.assign({ preset: id, hallL: '', hallR: '', titleMode: 'auto', title: '', notesMode: 'auto', notes: '' }, pr.v);
   };
-  const B_FIELDS = ['bLen', 'bDep', 'bStoreys', 'bHt', 'bUnits', 'bOcc', 'bStairs', 'bFlight', 'bHallL', 'bHallR'];
-  const B_MAP = { len: 'bLen', dep: 'bDep', storeys: 'bStoreys', ht: 'bHt', units: 'bUnits', occ: 'bOcc', stairs: 'bStairs', flight: 'bFlight', hallL: 'bHallL', hallR: 'bHallR' };
-  const BUILDING_FIELDS = ['len', 'dep', 'storeys', 'ht', 'fh', 'units', 'occ', 'stairs', 'flight', 'cw', 'elev', 'vest', 'hallL', 'hallR'];
-  const STORE_KEY = 'ses-schematic-builder-v2';
+  const BUILDING_DEFAULTS = { a: presetValues('ses4'), b: presetValues('two4') };
+  // Settings shared by both buildings
+  const SHARED_DEFAULTS = {
+    cw: 1.5, elev: false, vest: false, deadEnd: true,
+    isoStyle: 'solid', egress: true, pathStyle: 'solid', balc: true, overrun: true, context: true,
+    heightDim: true, storeyDim: false, isoDims: true,
+    planLabels: true, planDoors: true, planTravel: true, unitLt25: false, planDims: true, planBar: true,
+    isoScale: 1000, planScale: 500, isoFrame: 'shared', planFrame: 'fit', maxL: 112.5, maxD: 20, maxS: 6,
+    dpi: '300', scaleNote: true, whiteBg: true,
+    accent: DEFAULT_COLOURS.accent, pathColor: DEFAULT_COLOURS.pathColor, balcColor: DEFAULT_COLOURS.balcColor, circColor: DEFAULT_COLOURS.circColor,
+    bOn: false, bGap: 10
+  };
+  const STORE_KEY = 'ses-schematic-builder-v3';
 
   /* ---------------- small helpers ---------------- */
   function hexToRgb(h) {
@@ -587,46 +525,28 @@
   function optNum(id) { const t = String($(id).value).trim(); const v = parseFloat(t); return t !== '' && isFinite(v) && v >= 0 ? v : NaN; }
   function num(id, def) { const v = parseFloat($(id).value); return isFinite(v) ? v : def; }
 
-  // Floor-to-floor height: from the building's height to its top storey floor when one is given,
-  // otherwise the shared default under Layout rules
-  function floorToFloor(htId, storeys) {
-    const base = clamp(num('fh', 3), 2.4, 6);
-    const h = optNum(htId);
-    if (!isFinite(h) || storeys < 2) return base;
-    return clamp(h / (storeys - 1), 1.5, 12);
-  }
-
-  function readParams() {
+  // Settings that apply to both buildings
+  function readShared() {
     return {
-      L: clamp(num('len', 30), 6, 250),
-      D: clamp(num('dep', 20), 8, 60),
-      storeys: Math.round(clamp(num('storeys', 4), 1, 120)),
-      fh: floorToFloor('ht', Math.round(clamp(num('storeys', 4), 1, 120))),
-      baseFh: clamp(num('fh', 3), 2.4, 6),
-      units: Math.round(clamp(num('units', 4), 2, 40)),
-      occ: Math.round(clamp(num('occ', 0), 0, 400)),
-      stairs: parseInt(val('stairs'), 10) === 2 ? 2 : 1,
-      flight: clamp(num('flight', 1.1), 0.9, 2),
       cw: clamp(num('cw', 1.5), 0.9, 4),
-      hallL: optNum('hallL'),
-      hallR: optNum('hallR'),
       elevator: val('elev'),
       vestibule: val('vest'),
+      deadEnd: val('deadEnd'),
       isoStyle: val('isoStyle'),
-      hlabel: val('hlabel'),
+      egress: val('egress'),
+      pathStyle: val('pathStyle'),
       balconies: val('balc'),
       overrun: val('overrun'),
       context: val('context'),
-      isoDims: val('isoDims'),
       heightDim: val('heightDim'),
       storeyDim: val('storeyDim'),
+      isoDims: val('isoDims'),
       planLabels: val('planLabels'),
       planDoors: val('planDoors'),
       planTravel: val('planTravel'),
+      unitLt25: val('unitLt25'),
       planDims: val('planDims'),
       planBar: val('planBar'),
-      unitLt25: val('unitLt25'),
-      deadEnd: val('deadEnd'),
       isoScale: clamp(num('isoScale', 1000), 50, 5000),
       planScale: clamp(num('planScale', 500), 50, 5000),
       isoFrame: val('isoFrame'),
@@ -635,40 +555,39 @@
       maxD: clamp(num('maxD', 20), 8, 60),
       maxS: Math.round(clamp(num('maxS', 6), 1, 120)),
       dpi: parseInt(val('dpi'), 10) || 300,
-      title: val('title').trim(),
-      notes: val('notes'),
-      caption: val('caption'),
-      showTitle: val('showTitle'),
-      bTitle: val('bTitle').trim(),
-      bTitleOn: val('bTitleOn'),
-      bNotes: val('bNotes'),
-
       scaleNote: val('scaleNote'),
       whiteBg: val('whiteBg'),
       accent: val('accent'),
+      pathColor: val('pathColor'),
       balc: val('balcColor'),
       circ: val('circColor'),
-      pathColor: val('pathColor'),
-      egress: val('egress'),
-      pathStyle: val('pathStyle'),
       bOn: val('bOn'),
       bGap: clamp(num('bGap', 10), 0, 60)
     };
   }
 
-  // The second building: same drawing settings, its own size and egress
-  function paramsB(p) {
-    return Object.assign({}, p, {
-      L: clamp(num('bLen', 30), 6, 250),
-      D: clamp(num('bDep', 20), 8, 60),
-      storeys: Math.round(clamp(num('bStoreys', 4), 1, 120)),
-      fh: floorToFloor('bHt', Math.round(clamp(num('bStoreys', 4), 1, 120))),
-      units: Math.round(clamp(num('bUnits', 4), 2, 40)),
-      occ: Math.round(clamp(num('bOcc', 0), 0, 400)),
-      stairs: parseInt(val('bStairs'), 10) === 2 ? 2 : 1,
-      flight: clamp(num('bFlight', 1.1), 0.9, 2),
-      hallL: optNum('bHallL'),
-      hallR: optNum('bHallR')
+  // One building, read the same way for building 1 ("a") and building 2 ("b")
+  function readBuilding(k, shared) {
+    const g = key => `${k}-${key}`;
+    const storeys = Math.round(clamp(num(g('storeys'), 4), 1, 120));
+    const ht = optNum(g('ht'));
+    // floor-to-floor follows from the height to the top storey floor
+    const fh = storeys > 1 && isFinite(ht) && ht > 0 ? clamp(ht / (storeys - 1), 1.5, 12) : 3;
+    return Object.assign({}, shared, {
+      key: k,
+      L: clamp(num(g('len'), 30), 6, 250),
+      D: clamp(num(g('dep'), 20), 8, 60),
+      storeys, fh,
+      units: Math.round(clamp(num(g('units'), 4), 2, 40)),
+      occ: Math.round(clamp(num(g('occ'), 0), 0, 400)),
+      stairs: parseInt(val(g('stairs')), 10) === 2 ? 2 : 1,
+      flight: clamp(num(g('flight'), 1.1), 0.9, 2),
+      hallL: optNum(g('hallL')),
+      hallR: optNum(g('hallR')),
+      titleMode: val(g('titleMode')),
+      title: val(g('title')).trim(),
+      notesMode: val(g('notesMode')),
+      notes: val(g('notes'))
     });
   }
 
@@ -1094,8 +1013,8 @@
     // Height in metres follows the NBC: measured from grade to the floor of the top storey.
     // Height in storeys counts whole storeys, so it runs to the roof.
     const Htop = (p.storeys - 1) * fh;
-    const showMetres = p.heightDim && p.hlabel !== 'storeys';
-    const showStoreys = p.storeyDim || (p.heightDim && p.hlabel !== 'm');
+    const showMetres = p.heightDim;
+    const showStoreys = p.storeyDim;
     let metresLabelW = 0;
     if (showMetres) {
       const a = P(0, D, Htop), b = P(0, D, 0), xd = b[0] - 6;
@@ -1394,14 +1313,20 @@
   }
 
   /* ---------------- captions and composition ---------------- */
-  function autoTitle(p) { return p.stairs === 1 ? `Single exit stair, ${p.storeys} storeys` : `Two exit stairs, ${p.storeys} storeys`; }
+  function autoTitle(p) { return `${p.stairs === 1 ? 'Single exit stair' : 'Two exit stairs'}, ${p.storeys} storey${p.storeys === 1 ? '' : 's'}`; }
   function autoNotes(p) {
-    const H = p.storeys * p.fh;
-    const out = [];
-    out.push(`${p.storeys} storey${p.storeys === 1 ? '' : 's'}, ${fmtN(H - p.fh)} m to top storey floor`);
-    out.push(`${p.units} units per storey${p.occ ? `, ${p.occ} occupants per storey` : ''}`);
-    out.push(`${fmtN(p.L)} × ${fmtN(p.D)} m, ${Math.round(p.L * p.D).toLocaleString('en-CA')} m² per storey`);
-    return out;
+    return [
+      `${fmtN((p.storeys - 1) * p.fh)} m to top storey floor`,
+      `${p.units} units, ${p.occ} occupants per storey`,
+      `${fmtN(p.L)} × ${fmtN(p.D)} m, ${Math.round(p.L * p.D).toLocaleString('en-CA')} m² per storey`
+    ];
+  }
+  // What appears under a building: its title and notes, each Automatic, Custom or None
+  function captionOf(p) {
+    const lines = s => String(s).split('\n').map(x => x.trim()).filter(Boolean);
+    const title = p.titleMode === 'none' ? '' : p.titleMode === 'custom' ? p.title : autoTitle(p);
+    const notes = p.notesMode === 'none' ? [] : p.notesMode === 'custom' ? lines(p.notes) : autoNotes(p);
+    return { title, notes };
   }
   function wrap(text, size, maxW) {
     const words = String(text).split(/\s+/);
@@ -1455,43 +1380,26 @@
     const textLine = (tx, ty, l) => `<text x="${r2(tx)}" y="${r2(ty)}" font-size="${l.size}"${l.weight ? ` font-weight="${l.weight}"` : ''} fill="${l.fill}">${esc(l.t)}</text>`;
     let y = m + contentH;
 
-    // a short label under each building when comparing
-    if (multi && (p.caption || p.showTitle || p.bTitleOn)) {
-      let lowest = y;
-      items.forEach((it, i) => {
-        const bw = Math.max(slotW[i], 40);
-        const ls = [];
-        if (i === 0 ? p.showTitle : p.bTitleOn) wrap(it.title || autoTitle(it.p), 2.6, bw).forEach(t => ls.push({ t, size: 2.6, weight: 600, fill: INK }));
-        // in a comparison, notes appear only when typed in; no automatic size line
-        const own = (it.notes || '').trim() ? it.notes.split('\n').map(x => x.trim()).filter(Boolean) : [];
-        if (p.caption) own.forEach(n => wrap(n, 2.1, bw).forEach(t => ls.push({ t, size: 2.1, fill: '#46525D' })));
-        let yy = y + 2.5;
-        ls.forEach(l => { yy += l.size * 1.1; cap.push(textLine(slotX[i], yy, l)); yy += l.size * 0.35; });
-        lowest = Math.max(lowest, yy);
-      });
-      y = lowest;
-    }
-
-    const lines = [];
-    const maxW = W - 2 * m;
-    if (p.showTitle && !multi) {
-      const title = p.title || autoTitle(p);
-      wrap(title, 3.0, maxW).forEach(t => lines.push({ t, size: 3.0, weight: 600, fill: INK }));
-    }
-    if (p.caption) {
-      const notes = multi ? [] : (p.notes.trim() ? p.notes.split('\n').map(s => s.trim()).filter(Boolean) : autoNotes(p));
-      notes.forEach(n => wrap(n, 2.3, maxW).forEach(t => lines.push({ t, size: 2.3, fill: '#46525D' })));
-    }
-    if (p.scaleNote) {
-      const s = kind === 'iso' ? `Isometric, 1:${fmtN(p.isoScale)} along the building axes` : `Floor plan, 1:${fmtN(p.planScale)}`;
-      lines.push({ t: s, size: 1.9, fill: '#7A858F', gapBefore: lines.length ? 0.8 : 0 });
-    }
-    if (lines.length) y += multi && (p.caption || p.showTitle || p.bTitleOn) ? 3.5 : 3;
-    lines.forEach(l => {
-      y += (l.gapBefore || 0) + l.size * 1.1;
-      cap.push(textLine(m, y, l));
-      y += l.size * 0.38;
+    // under each building: its own title and notes, laid out the same way whether there are one or two
+    let lowest = y;
+    items.forEach((it, i) => {
+      const bw = multi ? Math.max(slotW[i], 40) : W - 2 * m;
+      const { title, notes } = captionOf(it.p);
+      const ls = [];
+      if (title) wrap(title, 2.8, bw).forEach(t => ls.push({ t, size: 2.8, weight: 600, fill: INK }));
+      notes.forEach(n => wrap(n, 2.2, bw).forEach(t => ls.push({ t, size: 2.2, fill: '#46525D' })));
+      let yy = y + (ls.length ? 2.5 : 0);
+      ls.forEach(l => { yy += l.size * 1.1; cap.push(textLine(multi ? slotX[i] : m, yy, l)); yy += l.size * 0.38; });
+      lowest = Math.max(lowest, yy);
     });
+    y = lowest;
+
+    if (p.scaleNote) {
+      const t = kind === 'iso' ? `Isometric, 1:${fmtN(p.isoScale)} along the building axes` : `Floor plan, 1:${fmtN(p.planScale)}`;
+      y += 3 + 1.9 * 1.1;
+      cap.push(textLine(m, y, { t, size: 1.9, fill: '#7A858F' }));
+      y += 1.9 * 0.38;
+    }
     const H = y + m;
 
     const body = `<defs>${scenes[0].defs}</defs>` +
@@ -1503,7 +1411,46 @@
   }
 
 
-  /* ---------------- sidebar: building tabs and dependent controls ---------------- */
+  /* ---------------- sidebar: building panels ---------------- */
+  function panelHTML(k) {
+    const id = x => `${k}-${x}`;
+    const numIn = (key, label, min, max, step, ph) =>
+      `<label class="f"><span>${label}</span><input type="number" id="${id(key)}" min="${min}" max="${max}" step="${step}"${ph ? ` placeholder="${ph}"` : ''}></label>`;
+    const modes = key => `<select id="${id(key)}"><option value="auto">Automatic</option><option value="custom">Custom</option><option value="none">None</option></select>`;
+    return (k === 'b' ? `<label class="row strong"><input type="checkbox" id="bOn"> Draw a second building to the right</label><div data-needs="bOn">` : '<div>') + `
+      <label class="f wide top"><span>Start from</span><select id="${id('preset')}"></select></label>
+      <h3 class="sub">Size</h3>
+      <div class="grid">
+        ${numIn('len', 'Length (m)', 6, 250, 0.5)}
+        ${numIn('dep', 'Depth (m)', 8, 60, 0.5)}
+        ${numIn('storeys', 'Storeys', 1, 120, 1)}
+        ${numIn('ht', 'Height to top floor (m)', 0, 400, 0.5)}
+        ${numIn('units', 'Units per storey', 2, 40, 1)}
+        ${numIn('occ', 'Occupants per storey', 0, 400, 1)}
+      </div>
+      <p class="hint" id="${id('fhNote')}"></p>
+      <h3 class="sub">Exits</h3>
+      <div class="grid">
+        <label class="f"><span>Exit stairs</span><select id="${id('stairs')}"><option value="1">One</option><option value="2">Two</option></select></label>
+        ${numIn('flight', 'Stair width (m)', 0.9, 2, 0.05)}
+        ${numIn('hallL', 'Hallway left (m)', 0, 120, 0.5, 'Auto')}
+        ${numIn('hallR', 'Hallway right (m)', 0, 120, 0.5, 'Auto')}
+      </div>
+      <p class="hint" id="${id('hallNote')}"></p>
+      <h3 class="sub">Caption</h3>
+      <div class="grid">
+        <label class="f"><span>Title</span>${modes('titleMode')}</label>
+        <label class="f"><span>Notes</span>${modes('notesMode')}</label>
+      </div>
+      <label class="f wide" id="${id('titleRow')}"><span>Custom title</span><input type="text" id="${id('title')}"></label>
+      <label class="f wide" id="${id('notesRow')}"><span>Custom notes, one per line</span><textarea id="${id('notes')}" rows="3"></textarea></label>` +
+      (k === 'b' ? `
+      <div class="grid"><label class="f wide"><span>Gap between buildings on paper (mm)</span><input type="number" id="bGap" min="0" max="60" step="1"></label></div>
+      <p class="hint"><button type="button" class="linkbtn" id="swapAB">Swap buildings 1 and 2</button></p>` : '') + '</div>';
+  }
+  $('panelA').innerHTML = panelHTML('a');
+  $('panelB').innerHTML = panelHTML('b');
+
   function selectTab(which) {
     const a = which === 'a';
     $('tabA').setAttribute('aria-selected', String(a));
@@ -1521,37 +1468,48 @@
     document.querySelectorAll('[data-needs="bOn"]').forEach(el => { el.hidden = !on; });
     $('bPill').textContent = on ? 'On' : 'Off';
     $('bPill').classList.toggle('on', on);
+    ['a', 'b'].forEach(k => {
+      $(`${k}-titleRow`).hidden = val(`${k}-titleMode`) !== 'custom';
+      $(`${k}-notesRow`).hidden = val(`${k}-notesMode`) !== 'custom';
+    });
     $('pathStyleRow').hidden = !$('egress').checked;
-    $('hlabelRow').hidden = !$('heightDim').checked;
     $('lt25Row').hidden = !$('planTravel').checked;
     $('sharedFrame').hidden = !($('isoFrame').value === 'shared' || $('planFrame').value === 'shared');
   }
 
   /* ---------------- render ---------------- */
   const outputs = {};
+  function buildings() {
+    const shared = readShared();
+    const list = [readBuilding('a', shared)];
+    if (shared.bOn) list.push(readBuilding('b', shared));
+    return { shared, list };
+  }
   function render() {
     syncUI();
-    const p = readParams();
     save();
-    const builds = [p];
-    if (p.bOn) builds.push(paramsB(p));
+    const { shared: p, list: builds } = buildings();
     const lays = builds.map(layout);
-    hallNote('hallNote', lays[0].hall, p);
-    hallNote('bHallNote', p.bOn ? lays[1].hall : null, p.bOn ? builds[1] : null);
-    const maxP = Object.assign({}, p, { L: p.maxL, D: p.maxD, storeys: p.maxS, fh: Math.max(...builds.map(q => q.fh), p.baseFh) });
+    ['a', 'b'].forEach(k => {
+      const i = builds.findIndex(q => q.key === k);
+      hallNote(`${k}-hallNote`, i >= 0 ? lays[i].hall : null);
+      const q = i >= 0 ? builds[i] : null;
+      $(`${k}-fhNote`).textContent = q ? `${fmtM(q.fh)} floor to floor, roof at ${fmtM(q.storeys * q.fh)}.` : '';
+    });
+    // the shared frame fits the largest building at the tallest floor-to-floor in use
+    const maxP = Object.assign({}, builds[0], { L: p.maxL, D: p.maxD, storeys: p.maxS, fh: Math.max(...builds.map(q => q.fh)) });
 
     const isoMax = p.isoFrame === 'shared' ? isoScene(maxP, layout(maxP)) : null;
-    const capOf = i => i === 0 ? { title: p.title, notes: p.notes } : { title: p.bTitle, notes: p.bNotes };
-    outputs.iso = compose(builds.map((q, i) => Object.assign({ p: q, scene: isoScene(q, lays[i]) }, capOf(i))), isoMax, 'iso', p);
+    outputs.iso = compose(builds.map((q, i) => ({ p: q, scene: isoScene(q, lays[i]) })), isoMax, 'iso', p);
 
     const planMax = p.planFrame === 'shared' ? planScene(maxP, layout(maxP), 'plan') : null;
-    outputs.plan = compose(builds.map((q, i) => Object.assign({ p: q, scene: planScene(q, lays[i], 'plan') }, capOf(i))), planMax, 'plan', p);
+    outputs.plan = compose(builds.map((q, i) => ({ p: q, scene: planScene(q, lays[i], 'plan') })), planMax, 'plan', p);
 
     show('iso', outputs.iso, p.isoScale, p.isoFrame);
     show('plan', outputs.plan, p.planScale, p.planFrame);
   }
 
-  function hallNote(id, h, q) {
+  function hallNote(id, h) {
     const el = $(id);
     if (!h) { el.textContent = ''; return; }
     if (!h.applies) { el.textContent = 'Hallway lengths do not apply to the two-unit single stair layout, which has no corridor.'; return; }
@@ -1635,8 +1593,8 @@
   }
 
   function fileBase(kind) {
-    const p = readParams();
-    const slug = (p.title || (p.bOn ? `${autoTitle(p)} vs ${autoTitle(paramsB(p))}` : autoTitle(p))).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'schematic';
+    const { list } = buildings();
+    const slug = list.map(q => captionOf(q).title || autoTitle(q)).join(' vs ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'schematic';
     return `${slug}-${kind === 'iso' ? 'isometric' : 'plan'}`;
   }
   function download(blob, name) {
@@ -1659,7 +1617,7 @@
     btn.addEventListener('click', async () => {
       const kind = btn.dataset.kind, out = outputs[kind];
       if (!out) return;
-      const dpi = readParams().dpi;
+      const dpi = readShared().dpi;
       try {
         if (btn.dataset.act === 'svg') {
           const str = '<?xml version="1.0" encoding="UTF-8"?>\n' + out.make(`${r2(out.W)}mm`, `${r2(out.H)}mm`);
@@ -1682,82 +1640,85 @@
   });
 
   /* ---------------- persistence, presets, wiring ---------------- */
-  const ALL_IDS = Object.keys(DEFAULTS);
+  const SHARED_IDS = Object.keys(SHARED_DEFAULTS);
+  const BUILDING_IDS = ['a', 'b'].flatMap(k => BKEYS.map(key => `${k}-${key}`));
   function setVal(id, v) {
     const el = $(id);
     if (!el) return;
     if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
   }
+  function setBuilding(k, values) { Object.entries(values).forEach(([key, v]) => setVal(`${k}-${key}`, v)); }
   function save() {
     try {
       const o = {};
-      ALL_IDS.forEach(id => { o[id] = val(id); });
-      o.elevDefaultV2 = true;
+      SHARED_IDS.concat(BUILDING_IDS).forEach(id => { o[id] = val(id); });
       localStorage.setItem(STORE_KEY, JSON.stringify(o));
     } catch (e) { /* storage unavailable: keep working in memory */ }
   }
   function load() {
     let o = null;
     try { o = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { o = null; }
-    const src = Object.assign({}, DEFAULTS, o || {});
-    if (src.pathColor === '#2e7d50' || src.pathColor === '#2E7D50') src.pathColor = DEFAULTS.pathColor;
-    if (src.egress === undefined) src.egress = true;
-    // settings saved before elevators defaulted to off: switch them off once
-    if (o && !o.elevDefaultV2) src.elev = false;
-    if (o && o.ht === undefined) { src.ht = ''; src.bHt = ''; }
-    ALL_IDS.forEach(id => setVal(id, src[id]));
+    SHARED_IDS.forEach(id => setVal(id, o && id in o ? o[id] : SHARED_DEFAULTS[id]));
+    ['a', 'b'].forEach(k => BKEYS.forEach(key => {
+      const id = `${k}-${key}`;
+      setVal(id, o && id in o ? o[id] : BUILDING_DEFAULTS[k][key]);
+    }));
+    ['a', 'b'].forEach(k => { $(`${k}-storeys`).dataset.prev = val(`${k}-storeys`); });
   }
 
-  const presetSel = $('preset');
-  presetSel.innerHTML = PRESETS.map(pr => `<option value="${pr.id}">${esc(pr.name)}</option>`).join('') + '<option value="custom">Custom</option>';
-  presetSel.addEventListener('change', () => {
-    const pr = PRESETS.find(x => x.id === presetSel.value);
-    if (!pr) return;
-    Object.entries(pr.v).forEach(([id, v]) => setVal(id, v));
-    setVal('hallL', ''); setVal('hallR', '');
-    // a standard archetype brings back its standard notes
-    setVal('notes', autoNotes(readParams()).join('\n'));
-    render();
-  });
+  const presetOptions = PRESETS.map(pr => `<option value="${pr.id}">${esc(pr.name)}</option>`).join('') + '<option value="custom">Custom</option>';
+  ['a', 'b'].forEach(k => {
+    const g = key => $(`${k}-${key}`);
+    g('preset').innerHTML = presetOptions;
 
-  const bPresetSel = $('bPreset');
-  bPresetSel.innerHTML = presetSel.innerHTML;
-  bPresetSel.addEventListener('change', () => {
-    const pr = PRESETS.find(x => x.id === bPresetSel.value);
-    if (!pr) return;
-    Object.entries(pr.v).forEach(([id, v]) => { if (B_MAP[id]) setVal(B_MAP[id], v); });
-    setVal('bHallL', ''); setVal('bHallR', '');
-    setVal('bNotes', autoNotes(paramsB(readParams())).join('\n'));
-    render();
-  });
-
-  ALL_IDS.filter(id => id !== 'preset' && id !== 'bPreset').forEach(id => {
-    const el = $(id);
-    const ev = (el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'color') ? 'change' : 'input';
-    el.addEventListener(ev, () => {
-      if (BUILDING_FIELDS.includes(id)) presetSel.value = 'custom';
-      if (B_FIELDS.includes(id)) bPresetSel.value = 'custom';
+    // picking a template restores all of its values, including automatic title and notes
+    g('preset').addEventListener('change', () => {
+      if (val(`${k}-preset`) === 'custom') return;
+      setBuilding(k, presetValues(val(`${k}-preset`)));
+      g('storeys').dataset.prev = val(`${k}-storeys`);
       render();
     });
+
+    // more or fewer storeys keeps the floor-to-floor height, so the building grows or shrinks
+    g('storeys').addEventListener('input', () => {
+      const prev = parseInt(g('storeys').dataset.prev, 10) || 1;
+      const now = Math.round(num(`${k}-storeys`, prev));
+      const ht = optNum(`${k}-ht`);
+      const fh = prev > 1 && isFinite(ht) && ht > 0 ? ht / (prev - 1) : 3;
+      if (now >= 1) { setVal(`${k}-ht`, fmtN(fh * (now - 1))); g('storeys').dataset.prev = now; }
+    });
+
+    // switching to Custom starts from the automatic text, ready to edit
+    ['title', 'notes'].forEach(key => g(`${key}Mode`).addEventListener('change', () => {
+      if (val(`${k}-${key}Mode`) !== 'custom' || val(`${k}-${key}`).trim()) return;
+      const q = readBuilding(k, readShared());
+      setVal(`${k}-${key}`, key === 'title' ? autoTitle(q) : autoNotes(q).join('\n'));
+    }));
+
+    BKEYS.filter(key => key !== 'preset').forEach(key => {
+      const el = g(key);
+      const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+      el.addEventListener(ev, () => {
+        if (GEOM_KEYS.includes(key)) setVal(`${k}-preset`, 'custom');
+        render();
+      });
+    });
+  });
+
+  SHARED_IDS.forEach(id => {
+    const el = $(id);
+    const ev = (el.type === 'checkbox' || el.tagName === 'SELECT' || el.type === 'color') ? 'change' : 'input';
+    el.addEventListener(ev, render);
     if (el.type === 'color') el.addEventListener('input', render);
   });
 
-  // When the comparison is switched on, any building still on a standard archetype with
-  // blank notes gets that archetype's notes, so neither building comes up without them
-  function fillStandardNotes() {
-    if (!$('bOn').checked) return;
-    const p = readParams();
-    if (presetSel.value !== 'custom' && !val('notes').trim()) setVal('notes', autoNotes(p).join('\n'));
-    if (bPresetSel.value !== 'custom' && !val('bNotes').trim()) setVal('bNotes', autoNotes(paramsB(p)).join('\n'));
-  }
-  $('bOn').addEventListener('change', () => { fillStandardNotes(); render(); });
-
   $('swapAB').addEventListener('click', () => {
-    const a = {}, b = {};
-    Object.keys(B_MAP).forEach(id => { a[id] = val(id); b[id] = val(B_MAP[id]); });
-    Object.keys(B_MAP).forEach(id => { setVal(id, b[id]); setVal(B_MAP[id], a[id]); });
-    const pa = presetSel.value; presetSel.value = bPresetSel.value; bPresetSel.value = pa;
-    [['title', 'bTitle'], ['notes', 'bNotes']].forEach(([x, y]) => { const t = val(x); setVal(x, val(y)); setVal(y, t); });
+    BKEYS.forEach(key => {
+      const a = val(`a-${key}`);
+      setVal(`a-${key}`, val(`b-${key}`));
+      setVal(`b-${key}`, a);
+    });
+    ['a', 'b'].forEach(k => { $(`${k}-storeys`).dataset.prev = val(`${k}-storeys`); });
     render();
   });
 
@@ -1773,7 +1734,6 @@
   });
 
   load();
-  fillStandardNotes();
   render();
 })();
 </script>
